@@ -1,7 +1,8 @@
-//! The agents as pixel-art characters, built from voxels: a 12×8 pixel body
-//! with two side arms, two eyes and four legs (the pixel creature of the
-//! reference sprite, given depth), and a pixel hat and accessory per job so
-//! each one reads at a glance:
+//! The agents as pixel-art characters, built from voxels: the Helix "pixel
+//! bot", a 12×8 pixel body with rounded corners, a dark visor across the face
+//! with two square LED eyes, two side arms, two wide feet and a two-pixel Helix
+//! emblem on the chest, and a pixel hat and accessory per job so each one reads
+//! at a glance:
 //!
 //! | Agent        | Hat                       | Accessory              |
 //! |--------------|---------------------------|------------------------|
@@ -111,8 +112,10 @@ fn vox_mat(mats: &mut Assets<StandardMaterial>) -> Handle<StandardMaterial> {
     })
 }
 
-/// The shared body: the 12×8 pixel block with its four legs, as in the
-/// reference sprite, given depth. The colour comes from the material.
+/// The shared body, drawn for Merces: a 12×8 pixel block with its four vertical
+/// edges rounded off, a dark visor band across the front (the "screen" the eyes
+/// glow on) and two wide feet. The colour comes from the material; the visor is
+/// the body colour darkened, so each agent keeps its hue.
 fn body_model() -> voxel::Model {
     let mut m = voxel::Model::new();
     let t = voxel::TINT;
@@ -124,13 +127,30 @@ fn body_model() -> voxel::Model {
         [1.08, 1.08, 1.08],
     );
     m.fill(IVec3::new(-6, 0, -3), IVec3::new(6, 1, 3), [0.9, 0.9, 0.9]);
-    for x in [-5, -3, 2, 4] {
+    // Rounded silhouette: no voxel on the four corners of the front and back views.
+    for x in [-6, 5] {
+        for y in [0, 7] {
+            m.clear(IVec3::new(x, y, -3), IVec3::new(x + 1, y + 1, 3));
+        }
+    }
+    // The visor: rows 3 to 5 of the front face, dark.
+    m.fill(IVec3::new(-5, 3, 2), IVec3::new(5, 6, 3), [0.22, 0.22, 0.22]);
+    // Two wide feet, set apart.
+    for x0 in [-4, 1] {
         m.fill(
-            IVec3::new(x, -2, -1),
-            IVec3::new(x + 1, 0, 1),
-            [0.92, 0.92, 0.92],
+            IVec3::new(x0, -2, -2),
+            IVec3::new(x0 + 3, 0, 2),
+            [0.85, 0.85, 0.85],
         );
     }
+    m
+}
+
+/// Two pixels on the chest, Red and Blush: the strands of the Helix mark.
+fn emblem_model() -> voxel::Model {
+    let mut m = voxel::Model::new();
+    m.set(IVec3::new(-1, 0, 0), voxel::rgb(0xB24E30));
+    m.set(IVec3::new(0, 0, 0), voxel::rgb(0xDCAFA2));
     m
 }
 
@@ -151,11 +171,14 @@ pub fn spawn_characters(
     let body_mesh = meshes.add(body_model().mesh(PX, BODY_ORIGIN));
     let arm_l_mesh = meshes.add(arm_model(-1).mesh(PX, Vec3::ZERO));
     let arm_r_mesh = meshes.add(arm_model(1).mesh(PX, Vec3::ZERO));
+    // Square LED eyes, 2×2 pixels, glowing Pale Amber on the visor.
     let eye_mesh = {
         let mut m = voxel::Model::new();
-        m.fill(IVec3::ZERO, IVec3::new(1, 2, 1), voxel::rgb(0x0B0908));
-        meshes.add(m.mesh(PX, Vec3::new(0.5, 1.0, 0.5)))
+        m.fill(IVec3::ZERO, IVec3::new(2, 2, 1), voxel::TINT);
+        meshes.add(m.mesh(PX, Vec3::new(1.0, 1.0, 0.5)))
     };
+    let eye_material = glow(mats, theme::bevy_color(theme::AMBER), 1.6);
+    let emblem_mesh = meshes.add(emblem_model().mesh(PX, Vec3::new(0.0, 0.5, 0.5)));
     let alert_mesh = {
         let mut m = voxel::Model::new();
         let red = voxel::rgb(0xFF6B5E);
@@ -214,16 +237,16 @@ pub fn spawn_characters(
             ))
             .id();
 
-        // Eyes: one pixel wide, two tall, standing out of the front face.
+        // Eyes: two square LEDs on the visor (rows 3 to 5, centred at 4.5).
         let eye_at = |x: f32| {
-            Transform::from_translation(Vec3::new(x * PX, PX, 3.2 * PX))
-                .with_scale(Vec3::new(1.0, 1.0, 0.5))
+            Transform::from_translation(Vec3::new(x * PX, 0.5 * PX, 3.1 * PX))
+                .with_scale(Vec3::new(1.0, 1.0, 0.4))
         };
         let mut eye = |x: f32, part: Part| {
             commands
                 .spawn((
                     Mesh3d(eye_mesh.clone()),
-                    MeshMaterial3d(vox.clone()),
+                    MeshMaterial3d(eye_material.clone()),
                     eye_at(x),
                     Rest(eye_at(x)),
                     part,
@@ -231,8 +254,17 @@ pub fn spawn_characters(
                 ))
                 .id()
         };
-        let eye_l = eye(-3.5, Part::EyeL);
-        let eye_r = eye(3.5, Part::EyeR);
+        let eye_l = eye(-2.5, Part::EyeL);
+        let eye_r = eye(2.5, Part::EyeR);
+        // The Helix emblem, low on the chest.
+        commands.spawn((
+            Mesh3d(emblem_mesh.clone()),
+            MeshMaterial3d(vox.clone()),
+            Transform::from_translation(Vec3::new(0.0, -2.0 * PX, 3.05 * PX))
+                .with_scale(Vec3::new(1.0, 1.0, 0.3)),
+            Pickable::IGNORE,
+            ChildOf(body),
+        ));
 
         // Arms: the two side pixels, on a pivot at the body's edge.
         let mut arm = |side: f32, mesh: &Handle<Mesh>, part: Part| {

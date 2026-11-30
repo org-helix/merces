@@ -129,7 +129,8 @@ Merces uses the Helix colour palette, as in [netlix](https://github.com/org-heli
 ## Credits
 
 - **[Helix](https://github.com/org-helix)** designs, builds and maintains Merces.
-- **Characters**: the agents' bodies are a voxel version of the Claude Code pixel mascot by Anthropic. Anthropic is not affiliated with this project; the mascot and the Claude name remain Anthropic's property.
+- **Characters**: the agents are Helix's own pixel bots, drawn for Merces and built by the code (no third-party mascot or logo).
+- **Claude** is a model by Anthropic, used through its API when you add a key; Anthropic is not affiliated with this project.
 - **Fonts**: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Geist](https://github.com/vercel/geist-font), bundled under the SIL Open Font License ([`app/assets/fonts`](app/assets/fonts)).
 - **Libraries**: [Bevy](https://bevyengine.org), [egui](https://github.com/emilk/egui), [tokio](https://tokio.rs), [reqwest](https://github.com/seanmonstar/reqwest) and [rusqlite](https://github.com/rusqlite/rusqlite), each under its own licence (MIT or Apache 2.0).
 
