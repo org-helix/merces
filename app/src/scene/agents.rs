@@ -134,7 +134,11 @@ fn body_model() -> voxel::Model {
         }
     }
     // The visor: rows 3 to 5 of the front face, dark.
-    m.fill(IVec3::new(-5, 3, 2), IVec3::new(5, 6, 3), [0.22, 0.22, 0.22]);
+    m.fill(
+        IVec3::new(-5, 3, 2),
+        IVec3::new(5, 6, 3),
+        [0.22, 0.22, 0.22],
+    );
     // Two wide feet, set apart.
     for x0 in [-4, 1] {
         m.fill(
