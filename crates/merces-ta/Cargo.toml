@@ -1,6 +1,6 @@
 [package]
 name = "merces-ta"
-description = "Technical indicators and compact chart summaries for the Merces chart agent."
+description = "Technical indicators and compact chart summaries for the merces chart agent."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

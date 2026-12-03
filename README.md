@@ -1,12 +1,12 @@
-# Merces
+# merces
 
 **Four AI agents read the markets and hand you one trading plan a day, or tell you to sit it out.**
 
-Merces is a 3D dashboard of AI trading agents from [Helix](https://org-helix.github.io/helix-website/). Four small pixel-art agents work as a chain, like neurons in a network: one researches the market, one reads the charts, one decides, one writes the plan. You watch them hand work to each other, read their reasoning as it streams, and follow every plan on paper.
+merces is a 3D dashboard of AI trading agents from [Helix](https://org-helix.github.io/helix-website/). Four small pixel-art agents work as a chain, like neurons in a network: one researches the market, one reads the charts, one decides, one writes the plan. You watch them hand work to each other, read their reasoning as it streams, and follow every plan on paper.
 
-Like every Helix app, Merces is free and open source. It is a single native app for Windows, Linux and macOS, written in Rust with [Bevy](https://bevyengine.org) and [egui](https://github.com/emilk/egui). On first launch it runs in a **demo mode** that needs no key, no account and no connection.
+Like every Helix app, merces is free and open source. It is a single native app for Windows, Linux and macOS, written in Rust with [Bevy](https://bevyengine.org) and [egui](https://github.com/emilk/egui). On first launch it runs in a **demo mode** that needs no key, no account and no connection.
 
-> Decision support, not financial advice. Merces never places an order: every plan is tracked on paper (triggered, take profit, stop loss, expired, result in R).
+> Decision support, not financial advice. merces never places an order: every plan is tracked on paper (triggered, take profit, stop loss, expired, result in R).
 
 ![SCREENSHOT_OVERVIEW](docs/screenshots/overview.png)
 
@@ -26,7 +26,7 @@ Like every Helix app, Merces is free and open source. It is a single native app 
 
 ## Install
 
-There is no packaged release yet. Build Merces from source with Rust 1.95 or newer:
+There is no packaged release yet. Build merces from source with Rust 1.95 or newer:
 
 ```sh
 git clone https://github.com/org-helix/merces.git
@@ -74,11 +74,11 @@ Demo mode simulates Claude and the market. To use real data, open **Settings →
 
 ## Privacy
 
-- In demo mode, Merces makes no network request.
-- With real data, Merces talks only to the services whose keys you entered: Anthropic for the agents, and Binance, Twelve Data, Alpaca and Finnhub for read-only market data. Each service's own privacy policy applies to what it receives.
+- In demo mode, merces makes no network request.
+- With real data, merces talks only to the services whose keys you entered: Anthropic for the agents, and Binance, Twelve Data, Alpaca and Finnhub for read-only market data. Each service's own privacy policy applies to what it receives.
 - No Helix account, no ads, no analytics, no tracking.
 - Keys are stored in the system keychain: Windows Credential Manager, macOS Keychain or Secret Service on Linux. When no keychain exists, they go to a private file, and the app says so.
-- Analyses, reports, signals and costs stay on the computer, in a local SQLite database: `%APPDATA%\Helix\Merces` (Windows), `~/Library/Application Support/org.Helix.Merces` (macOS), `~/.config/merces` and `~/.local/share/merces` (Linux).
+- Analyses, reports, signals and costs stay on the computer, in a local SQLite database: `%APPDATA%\Helix\merces` (Windows), `~/Library/Application Support/org.Helix.merces` (macOS), `~/.config/merces` and `~/.local/share/merces` (Linux).
 
 ## Development
 
@@ -124,12 +124,12 @@ lang = "en"
 
 ## Design
 
-Merces uses the Helix colour palette, as in [netlix](https://github.com/org-helix/netlix), on top of the Dusk DS structure: ink and Pale Amber, Red `#B24E30` as the action colour, Bricolage Grotesque titles, Geist text and no drop shadows. All colours live in `app/src/theme.rs`, and a unit test checks WCAG AA contrast for both themes. The characters, the network and the sky are drawn by the code; there is no external 3D model, image or sound (see [`app/assets/ASSETS.md`](app/assets/ASSETS.md)).
+merces uses the Helix colour palette, as in [netlix](https://github.com/org-helix/netlix), on top of the Dusk DS structure: ink and Pale Amber, Red `#B24E30` as the action colour, Bricolage Grotesque titles, Geist text and no drop shadows. All colours live in `app/src/theme.rs`, and a unit test checks WCAG AA contrast for both themes. The characters, the network and the sky are drawn by the code; there is no external 3D model, image or sound (see [`app/assets/ASSETS.md`](app/assets/ASSETS.md)).
 
 ## Credits
 
-- **[Helix](https://github.com/org-helix)** designs, builds and maintains Merces.
-- **Characters**: the agents are Helix's own pixel bots, drawn for Merces and built by the code (no third-party mascot or logo).
+- **[Helix](https://github.com/org-helix)** designs, builds and maintains merces.
+- **Characters**: the agents are Helix's own pixel bots, drawn for merces and built by the code (no third-party mascot or logo).
 - **Claude** is a model by Anthropic, used through its API when you add a key; Anthropic is not affiliated with this project.
 - **Fonts**: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Geist](https://github.com/vercel/geist-font), bundled under the SIL Open Font License ([`app/assets/fonts`](app/assets/fonts)).
 - **Libraries**: [Bevy](https://bevyengine.org), [egui](https://github.com/emilk/egui), [tokio](https://tokio.rs), [reqwest](https://github.com/seanmonstar/reqwest) and [rusqlite](https://github.com/rusqlite/rusqlite), each under its own licence (MIT or Apache 2.0).
@@ -138,6 +138,6 @@ Questions, ideas and bug reports are welcome in the [issues](https://github.com/
 
 ## License
 
-Merces is free software, released under the [GNU General Public License, version 3](LICENSE). You may use, study, share and change it; versions you distribute must stay under the same license. The bundled fonts keep their own license (SIL Open Font License).
+merces is free software, released under the [GNU General Public License, version 3](LICENSE). You may use, study, share and change it; versions you distribute must stay under the same license. The bundled fonts keep their own license (SIL Open Font License).
 
 > No tracking, no ads, no lock-in. Built for and with the communities that use it.

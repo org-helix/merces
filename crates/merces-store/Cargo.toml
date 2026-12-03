@@ -1,6 +1,6 @@
 [package]
 name = "merces-store"
-description = "SQLite persistence for Merces: runs, agent messages and outputs, signals, usage."
+description = "SQLite persistence for merces: runs, agent messages and outputs, signals, usage."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

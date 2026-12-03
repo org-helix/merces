@@ -1,5 +1,5 @@
 //! Market data. One [`Market`] value serves every provider; each call is routed by
-//! the symbol's [`Provider`]. Only read-only data endpoints are used: Merces never
+//! the symbol's [`Provider`]. Only read-only data endpoints are used: merces never
 //! places orders.
 
 use std::sync::Arc;

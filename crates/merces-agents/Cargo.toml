@@ -1,6 +1,6 @@
 [package]
 name = "merces-agents"
-description = "The Merces agents (research, chart, decision, execution, assistant), their pipeline, scheduler and paper tracker."
+description = "The merces agents (research, chart, decision, execution, assistant), their pipeline, scheduler and paper tracker."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

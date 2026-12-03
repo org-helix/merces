@@ -20,7 +20,7 @@ pub const MACOS: bool = cfg!(target_os = "macos");
 /// The primary window, without the system frame.
 pub fn primary() -> Window {
     Window {
-        title: "Merces".into(),
+        title: "merces".into(),
         resolution: WindowResolution::new(1440, 900),
         present_mode: PresentMode::AutoVsync,
         decorations: MACOS,

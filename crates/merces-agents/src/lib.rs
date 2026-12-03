@@ -1,4 +1,4 @@
-//! The Merces engine: runs the four-agent pipeline per symbol, the daily scheduler,
+//! The merces engine: runs the four-agent pipeline per symbol, the daily scheduler,
 //! the paper tracker and the assistant. It talks to the UI only through
 //! [`EngineEvent`]s sent to a sink and [`Command`]s received on a channel.
 

@@ -173,8 +173,8 @@ pub fn proposals(
 pub fn disclaimer(lang: merces_agents::Lang) -> &'static str {
     t(
         lang,
-        "Merces est une aide à la décision, pas un conseil financier. Aucun ordre n'est passé : les plans sont suivis sur papier.",
-        "Merces is decision support, not financial advice. No order is placed: plans are tracked on paper.",
+        "merces est une aide à la décision, pas un conseil financier. Aucun ordre n'est passé : les plans sont suivis sur papier.",
+        "merces is decision support, not financial advice. No order is placed: plans are tracked on paper.",
     )
 }
 
@@ -191,7 +191,7 @@ pub fn welcome(ctx: &egui::Context, th: &Theme, cfg: &mut AppConfig) {
         .anchor(Align2::CENTER_CENTER, egui::vec2(0.0, 0.0))
         .show(ctx, |ui| {
             ui.set_max_width(420.0);
-            ui.label(theme::title(th, t(lang, "Bienvenue dans Merces", "Welcome to Merces"), 22.0));
+            ui.label(theme::title(th, t(lang, "Bienvenue dans merces", "Welcome to merces"), 22.0));
             ui.add_space(4.0);
             ui.label(RichText::new(disclaimer(lang)).color(th.pal.text));
             ui.add_space(6.0);

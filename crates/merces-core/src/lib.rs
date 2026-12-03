@@ -1,4 +1,4 @@
-//! Merces domain types shared by every crate: the agents, what they produce,
+//! merces domain types shared by every crate: the agents, what they produce,
 //! the trade plans, the paper-tracked signals and the events the engine sends to the UI.
 
 mod agent;

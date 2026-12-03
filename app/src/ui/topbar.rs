@@ -63,7 +63,7 @@ fn bar_content(
     if MACOS {
         ui.add_space(titlebar::MACOS_LIGHTS - 16.0);
     }
-    ui.add(egui::Label::new(theme::title(th, "Merces", 21.0)).selectable(false));
+    ui.add(egui::Label::new(theme::title(th, "merces", 21.0)).selectable(false));
     ui.add_space(14.0);
 
     // Active symbol and its price (the only place the price is shown).

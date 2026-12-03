@@ -1,6 +1,6 @@
 [package]
 name = "merces"
-description = "Merces: 3D dashboard of AI trading agents (research, chart, decision, execution) built with Bevy and egui."
+description = "merces: 3D dashboard of AI trading agents (research, chart, decision, execution) built with Bevy and egui."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

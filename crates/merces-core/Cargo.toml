@@ -1,6 +1,6 @@
 [package]
 name = "merces-core"
-description = "Merces domain types: agents, reports, trade plans, signals, pipeline events."
+description = "merces domain types: agents, reports, trade plans, signals, pipeline events."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -112,7 +112,7 @@ fn vox_mat(mats: &mut Assets<StandardMaterial>) -> Handle<StandardMaterial> {
     })
 }
 
-/// The shared body, drawn for Merces: a 12×8 pixel block with its four vertical
+/// The shared body, drawn for merces: a 12×8 pixel block with its four vertical
 /// edges rounded off, a dark visor band across the front (the "screen" the eyes
 /// glow on) and two wide feet. The colour comes from the material; the visor is
 /// the body colour darkened, so each agent keeps its hue.

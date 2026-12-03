@@ -418,8 +418,8 @@ fn data(
     ui.label(
         RichText::new(t(
             lang,
-            "Les clés restent sur cet ordinateur (trousseau Windows, Keychain macOS, Secret Service Linux). Binance ne demande pas de clé. Merces n'utilise que des API de lecture : aucun ordre n'est passé.",
-            "Keys stay on this computer (Windows credential store, macOS Keychain, Linux Secret Service). Binance needs no key. Merces only uses read-only APIs: no order is placed.",
+            "Les clés restent sur cet ordinateur (trousseau Windows, Keychain macOS, Secret Service Linux). Binance ne demande pas de clé. merces n'utilise que des API de lecture : aucun ordre n'est passé.",
+            "Keys stay on this computer (Windows credential store, macOS Keychain, Linux Secret Service). Binance needs no key. merces only uses read-only APIs: no order is placed.",
         ))
         .size(12.0 * th.scale)
         .color(th.pal.muted),

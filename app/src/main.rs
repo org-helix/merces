@@ -1,4 +1,4 @@
-//! Merces: a 3D dashboard of AI trading agents.
+//! merces: a 3D dashboard of AI trading agents.
 //!
 //! Four agents (research → chart → decision → execution) form a network fed
 //! by the active symbol; they hand their work to each other; click one to see its
